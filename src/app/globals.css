@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+/* ── Reset & base ──────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #F0F4FF;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Remove tap highlight on mobile */
+* { -webkit-tap-highlight-color: transparent; }
+
+/* Touch targets */
+button, a { min-height: 44px; }
+
+/* ── Utility layers ────────────────────────── */
+@layer utilities {
+  /* Gradient backgrounds */
+  .bg-home    { background: linear-gradient(160deg, #0D47A1 0%, #1976D2 100%); }
+  .bg-practice { background: linear-gradient(160deg, #BF360C 0%, #F57C00 100%); }
+  .bg-result  { background: linear-gradient(160deg, #E65100 0%, #FFA000 100%); }
+  .bg-topics  { background: linear-gradient(160deg, #4A148C 0%, #7B1FA2 100%); }
+
+  /* Card float above header */
+  .card-float {
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  /* Glass effect */
+  .glass {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+}
+
+/* ── Animations ────────────────────────────── */
+@keyframes starPop {
+  0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+  60%  { transform: scale(1.4) rotate(10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes floatUp {
+  0%   { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-80px) scale(0.4); opacity: 0; }
+}
+
+@keyframes slideUpFade {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes correctFlash {
+  0%,100% { background-color: #2E7D32; }
+  50%     { background-color: #43A047; }
+}
+
+@keyframes wrongShake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-8px); }
+  40%     { transform: translateX(8px); }
+  60%     { transform: translateX(-5px); }
+  80%     { transform: translateX(5px); }
+}
+
+@keyframes progressFill {
+  from { width: 0; }
+}
+
+.star-pop  { animation: starPop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.float-up  { animation: floatUp 1s ease-out forwards; }
+.slide-up  { animation: slideUpFade 0.35s ease-out; }
+.correct-flash { animation: correctFlash 0.5s ease; }
+.wrong-shake   { animation: wrongShake 0.4s ease; }
+
+/* ── Progress bar ──────────────────────────── */
+.progress-bar-fill {
+  animation: progressFill 0.6s ease-out;
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #90CAF9; border-radius: 2px; }
+
+/* ── New animations (redesign) ─────────────── */
+
+/* Flame animation */
+@keyframes flame {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50%       { transform: scale(1.15) rotate(3deg); }
+}
+.animate-flame { animation: flame 0.8s ease-in-out infinite; }
+
+/* Bounce in for trophy */
+@keyframes bounceIn {
+  0%   { transform: scale(0.3); opacity: 0; }
+  50%  { transform: scale(1.1); opacity: 1; }
+  70%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+.animate-bounce-in { animation: bounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+/* Slide up from bottom (for feedback panel) */
+@keyframes slideUpPanel {
+  from { transform: translateY(100%); opacity: 0.8; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.slide-up-panel { animation: slideUpPanel 0.3s cubic-bezier(0.16,1,0.3,1); }
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 4px 24px rgba(230,81,0,0.4); }
+  50%       { box-shadow: 0 8px 40px rgba(230,81,0,0.7); }
+}
+.animate-pulse-glow { animation: pulseGlow 2s ease-in-out infinite; }
