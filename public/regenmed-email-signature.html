@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REGENMED - Tạo chữ ký Gmail</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;background:#f4f7f8;margin:0;color:#17355c}
+.wrap{max-width:960px;margin:30px auto;padding:0 18px 40px}
+.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 6px 24px rgba(0,0,0,.08);margin-bottom:18px}
+h1{margin:0 0 8px;color:#0f7d89;font-size:25px}.sub{color:#617384;line-height:1.5;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}label{display:block;font-size:13px;color:#506170;margin-bottom:5px}
+input{width:100%;box-sizing:border-box;padding:10px 11px;border:1px solid #ccd7df;border-radius:8px;font-size:14px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}button{border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}
+.primary{background:#43b4bf;color:#fff}.secondary{background:#f36c21;color:#fff}
+.note{font-size:12px;color:#6c7b88;margin-top:10px}.brand{font-weight:800;font-size:28px;letter-spacing:.3px}
+.brand .r{color:#43b4bf}.brand .m{color:#f36c21}.company{font-size:10px;color:#43b4bf;letter-spacing:1px;margin-bottom:3px}
+.preview{overflow-x:auto}.small{font-size:12px;color:#43aeb7;font-style:italic;margin-top:7px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.brand{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Mẫu chữ ký Gmail REGENMED</h1>
+    <div class="sub">Nhập thông tin cá nhân → bấm <b>Cập nhật xem trước</b> → <b>Sao chép chữ ký</b> → dán vào Gmail.</div>
+    <div class="grid">
+      <div><label>Họ và tên</label><input id="name" value="LẠI HẢI NAM"></div>
+      <div><label>Chức vụ</label><input id="title" value="Giám đốc Marketing (CMO)"></div>
+      <div><label>Số điện thoại</label><input id="phone" value="0353 595 515"></div>
+      <div><label>Email</label><input id="email" value="email@regenmedvn.com"></div>
+    </div>
+    <div class="btns">
+      <button class="primary" onclick="updateSig()">Cập nhật xem trước</button>
+      <button class="secondary" onclick="copySig()">Sao chép chữ ký</button>
+    </div>
+    <div class="note">Gmail: Cài đặt → Xem tất cả chế độ cài đặt → Chung → Chữ ký → Tạo mới → dán chữ ký → Lưu thay đổi.</div>
+  </div>
+
+  <div class="card preview">
+    <div style="font-size:13px;font-weight:700;color:#566775;margin-bottom:12px">Xem trước chữ ký</div>
+    <div id="sig">
+      <table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#17355c;line-height:1.35">
+        <tr>
+          <td style="vertical-align:middle;padding-right:16px;border-right:2px solid #43b4bf;min-width:225px">
+            <div style="font-size:10px;color:#43b4bf;letter-spacing:1px">CÔNG TY CP Y HỌC TÁI TẠO</div>
+            <div style="font-weight:800;font-size:27px;letter-spacing:.2px"><span style="color:#43b4bf">REGEN</span><span style="color:#f36c21">MED</span></div>
+            <div style="font-size:10px;color:#43b4bf;font-weight:700;margin-top:3px">KIẾN TẠO SỨC KHỎE - PHỤC HỒI TƯƠNG LAI</div>
+          </td>
+          <td style="vertical-align:middle;padding-left:16px">
+            <div id="s_name" style="font-size:18px;font-weight:700;color:#0f7d89">LẠI HẢI NAM</div>
+            <div id="s_title" style="font-size:14px;font-weight:700;color:#f36c21;margin-top:2px">Giám đốc Marketing (CMO)</div>
+            <div style="font-size:13px;font-weight:700;color:#17355c;margin-top:7px">CÔNG TY CỔ PHẦN Y HỌC TÁI TẠO REGENMED</div>
+            <div style="font-size:13px;color:#465d70;margin-top:5px"><b style="color:#0f7d89">M:</b> <span id="s_phone">0353 595 515</span> &nbsp;|&nbsp; <b style="color:#0f7d89">E:</b> <span id="s_email">email@regenmedvn.com</span></div>
+            <div style="font-size:13px;color:#465d70;margin-top:3px"><b style="color:#0f7d89">W:</b> regenmedvn.com</div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+function updateSig(){
+  document.getElementById('s_name').textContent=document.getElementById('name').value.trim();
+  document.getElementById('s_title').textContent=document.getElementById('title').value.trim();
+  document.getElementById('s_phone').textContent=document.getElementById('phone').value.trim();
+  document.getElementById('s_email').textContent=document.getElementById('email').value.trim();
+}
+async function copySig(){
+  updateSig();
+  const sig=document.getElementById('sig');
+  try{
+    const html=sig.innerHTML, text=sig.innerText;
+    await navigator.clipboard.write([new ClipboardItem({
+      'text/html':new Blob([html],{type:'text/html'}),
+      'text/plain':new Blob([text],{type:'text/plain'})
+    })]);
+    alert('Đã sao chép chữ ký. Hãy dán vào phần Chữ ký của Gmail.');
+  }catch(e){
+    const range=document.createRange();range.selectNodeContents(sig);
+    const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
+    document.execCommand('copy');sel.removeAllRanges();
+    alert('Đã sao chép chữ ký. Hãy dán vào phần Chữ ký của Gmail.');
+  }
+}
+</script>
+</body>
+</html>
